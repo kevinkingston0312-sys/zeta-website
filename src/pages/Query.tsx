@@ -11,7 +11,6 @@ import {
   Loader2,
   ArrowRight,
 } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
 import { SERVICES, COMPANY, type PageId } from '@/lib/constants';
 
 interface QueryProps {
@@ -46,13 +45,15 @@ export default function Query({ onNavigate }: QueryProps) {
       return;
     }
 
-    const { error } = await supabase.from('queries').insert(payload);
-
-    if (error) {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({access_key:'5c7d92f5-be78-4255-a8e5-05a2b12ccf61',subject:'New Query from Zeta Industrial Solutions',...payload})
+    });
+    const result = await response.json();
+    if(!result.success){
       setStatus('error');
-      setErrorMsg(
-        'Something went wrong while sending your query. Please try again or call us directly.'
-      );
+      setErrorMsg('Failed to send your query. Please try again.');
       return;
     }
 
