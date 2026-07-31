@@ -68,9 +68,9 @@ const response = await fetch("https://api.web3forms.com/submit", {
       setErrorMsg('Failed to send your query. Please try again.');
       return;
     }
-
-    setStatus('success');
-    form.reset();
+    setStatus("success");
+setErrorMsg("");
+form.reset();
   };
 
   return (
