@@ -30,6 +30,7 @@ export default function Query({ onNavigate }: QueryProps) {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
+    const attachment = formData.get("attachment") as File;
     const payload = {
       name: String(formData.get('name') ?? '').trim(),
       email: String(formData.get('email') ?? '').trim(),
@@ -44,12 +45,23 @@ export default function Query({ onNavigate }: QueryProps) {
       setErrorMsg('Please fill in your name, email, and message.');
       return;
     }
+    const submitData = new FormData();
 
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify({access_key:'5c7d92f5-be78-4255-a8e5-05a2b12ccf61',subject:'New Query from Zeta Industrial Solutions',...payload})
-    });
+submitData.append("access_key", "5c7d92f5-be78-4255-a8e5-05a2b12ccf61");
+submitData.append("subject", "New Query from Zeta Industrial Solutions");
+
+Object.entries(payload).forEach(([key, value]) => {
+  submitData.append(key, value);
+});
+
+if (attachment && attachment.size > 0) {
+  submitData.append("attachment", attachment);
+}
+
+const response = await fetch("https://api.web3forms.com/submit", {
+  method: "POST",
+  body: submitData,
+});
     const result = await response.json();
     if(!result.success){
       setStatus('error');
