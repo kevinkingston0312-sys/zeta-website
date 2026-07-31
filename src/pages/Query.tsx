@@ -239,6 +239,22 @@ export default function Query({ onNavigate }: QueryProps) {
                       />
                     </div>
                   </div>
+                  <div className="mt-4">
+  <label className="block text-sm font-medium text-steel-700 mb-2">
+    Attach File
+  </label>
+
+  <input
+    type="file"
+    name="attachment"
+    accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"
+    className="block w-full text-sm text-steel-700
+      file:mr-4 file:py-2 file:px-4
+      file:rounded-lg file:border-0
+      file:bg-accent-500 file:text-white
+      file:cursor-pointer hover:file:bg-accent-600"
+  />
+</div>
 
                   {status === 'error' && (
                     <div className="mt-5 flex items-start gap-3 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
